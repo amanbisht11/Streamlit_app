@@ -2,6 +2,8 @@ import streamlit as st
 from PIL import Image
 import io
 
+from model import predict_spiral
+
 # ─── Page Config ────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="AI-PD | Early Parkinson's Detection",
@@ -336,24 +338,9 @@ if st.session_state.page == "Home":
     # ── Analysis result ──────────────────────────────────────────────────────
     if analyze_clicked and uploaded_file:
         with st.spinner("Analyzing your spiral drawing…"):
-            # ----------------------------------------------------------------
-            # TODO: Replace this block with your actual ML model inference.
-            #
-            # Example integration:
-            #   import requests
-            #   files = {"image": uploaded_file.getvalue()}
-            #   resp  = requests.post("http://your-api/predict", files=files)
-            #   result = resp.json()
-            #   prediction  = result["prediction"]   # True = PD detected
-            #   confidence  = result["confidence"]   # 0.0 – 1.0
-            #   explanation = result["explanation"]  # str
-            #
-            # For now we show a placeholder result:
-            import time
-            time.sleep(1.5)
-            prediction  = None   # set to True/False once model is connected
-            confidence  = None
-            explanation = None
+
+            
+            prediction, confidence, explanation = predict_spiral(image)
             # ----------------------------------------------------------------
 
         if prediction is None:
